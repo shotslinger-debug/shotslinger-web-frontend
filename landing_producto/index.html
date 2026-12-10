@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PixelPhysics Pro — El paquete definitivo de físicas de salto, cámaras dinámicas y shaders URP para Unity, creado por Shotslinger.">
+    <title>PixelPhysics Pro // Unity Movement &amp; Shader Toolkit por Shotslinger</title>
+
+    <!-- Google Fonts: Anton & Barlow Condensed + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- FONDOS AMBIENTALES -->
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header class="barra-navegacion">
+        <div class="contenedor-nav">
+            <a href="#inicio" class="logo-producto">
+                <span class="logo-badge">SDK</span>
+                <span class="logo-texto">PIXELPHYSICS<span class="punto-cian"> PRO</span></span>
+            </a>
+
+            <button class="boton-hamburguesa" id="boton-menu" aria-label="Abrir menú" aria-expanded="false">
+                <span class="linea"></span>
+                <span class="linea"></span>
+                <span class="linea"></span>
+            </button>
+
+            <nav id="menu-enlaces" class="menu-enlaces" aria-label="Menú principal">
+                <ul class="lista-enlaces">
+                    <li><a href="#simulador" class="enlace-nav">SIMULADOR</a></li>
+                    <li><a href="#modulos" class="enlace-nav">MÓDULOS</a></li>
+                    <li><a href="#comparativa" class="enlace-nav">BENCHMARK</a></li>
+                    <li><a href="#instalacion" class="enlace-nav">INSTALACIÓN</a></li>
+                    <li><a href="../blog_dev/index.html" class="enlace-nav enlace-ecosistema">BLOG DEV ↗</a></li>
+                    <li><a href="../landing_cv/index.html" class="enlace-nav enlace-ecosistema">AUTOR CV ↗</a></li>
+                    <li><a href="#instalacion" class="btn-cta-nav">OBTENER PAQUETE</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SECCIÓN 1: HERO DE LANZAMIENTO COMERCIAL -->
+        <section id="inicio" class="hero-producto">
+            <div class="contenedor-hero">
+                <div class="hero-col-texto">
+                    <div class="badge-lanzamiento">
+                        <span class="pulso-cian"></span>
+                        <span>RELEASE v2.4 // COMPATIBLE CON UNITY 6 &amp; URP</span>
+                    </div>
+
+                    <h1 class="hero-titulo">
+                        <span class="sub-hero">OLVÍDATE DEL SALTO FLOTANTE</span>
+                        <span class="main-hero">FÍSICAS DE PRECISIÓN, CÁMARAS Y SHADERS EN 5 MINUTOS</span>
+                    </h1>
+
+                    <p class="hero-descripcion">
+                        <strong>PixelPhysics Pro</strong> es el toolkit modular en C# diseñado por <strong>Shotslinger</strong> para estudios indie y desarrolladores que exigen controles con respuesta de 1 fotograma. Incluye <em>Coyote Time</em>, <em>Jump Buffering</em>, detección <em>NonAlloc</em> y shaders de impacto listos para producción.
+                    </p>
+
+                    <div class="hero-botones">
+                        <a href="#instalacion" class="btn-persona btn-primario">
+                            <span>DESCARGAR PROYECTO OPEN SOURCE</span>
+                            <span>⚡</span>
+                        </a>
+                        <a href="#simulador" class="btn-persona btn-secundario">
+                            <span>PROBAR SIMULADOR EN VIVO</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                    <div class="telemetria-bar">
+                        <div class="telemetria-item">
+                            <strong>0.02 ms</strong>
+                            <span>Tiempo de CPU</span>
+                        </div>
+                        <div class="telemetria-item">
+                            <strong>0 Bytes</strong>
+                            <span>GC Allocation</span>
+                        </div>
+                        <div class="telemetria-item">
+                            <strong>+15 Shaders</strong>
+                            <span>URP Incluidos</span>
+                        </div>
+                        <div class="telemetria-item">
+                            <strong>100% C#</strong>
+                            <span>Código Fuente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-col-visual">
+                    <div class="escaparate-producto">
+                        <div class="escaparate-top">
+                            <span class="dot rojo"></span>
+                            <span class="dot amarillo"></span>
+                            <span class="dot verde"></span>
+                            <span class="ventana-titulo">Unity Inspector — PixelJumpController.cs</span>
+                        </div>
+                        <div class="escaparate-imagen-box">
+                            <img src="assets/captura-suelo.png" alt="Inspector de Ground Check y físicas en Unity" class="img-producto-hero">
+                            <div class="overlay-badge-fps">120 FPS LOCKED // GROUND CHECK: TRUE</div>
+                        </div>
+                        <div class="escaparate-footer">
+                            <div class="stat-mini">
+                                <span>ESTADO DEL MOTOR</span>
+                                <strong class="texto-cian">● ACTIVO (RIGIDBODY 2D/3D)</strong>
+                            </div>
+                            <div class="stat-mini">
+                                <span>ARQUITECTURA</span>
+                                <strong>SCRIPTABLE OBJECTS + FSM</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: SIMULADOR INTERACTIVO DE FÍSICAS + GENERADOR DE CÓDIGO C# -->
+        <section id="simulador" class="seccion-bloque seccion-oscura">
+            <div class="contenedor-bloque">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-tag">01 // LABORATORIO INTERACTIVO EN TIEMPO REAL</span>
+                    <h2 class="titulo-seccion">SIMULADOR DE CURVA DE SALTO &amp; EXPORTADOR C#</h2>
+                    <p class="descripcion-seccion">
+                        Ajusta los parámetros del motor y observa cómo <strong>PixelPhysics Pro</strong> modifica la parábola gravitacional en tiempo real, generando automáticamente el perfil C# listo para pegar en tu proyecto de Unity.
+                    </p>
+                </div>
+
+                <div class="simulador-grid">
+                    <!-- Panel de Sliders -->
+                    <div class="tarjeta-corte panel-controles">
+                        <div class="tarjeta-tag">PARÁMETROS FÍSICOS</div>
+
+                        <div class="control-slider">
+                            <div class="slider-header">
+                                <label for="input-jump-force">FUERZA DE IMPULSO (Jump Force)</label>
+                                <span id="val-jump-force" class="slider-valor">14.0 u/s</span>
+                            </div>
+                            <input type="range" id="input-jump-force" min="8" max="22" step="0.5" value="14">
+                        </div>
+
+                        <div class="control-slider">
+                            <div class="slider-header">
+                                <label for="input-fall-mult">MULTIPLICADOR DE CAÍDA (Fall Gravity)</label>
+                                <span id="val-fall-mult" class="slider-valor">2.8x</span>
+                            </div>
+                            <input type="range" id="input-fall-mult" min="1" max="5" step="0.1" value="2.8">
+                        </div>
+
+                        <div class="control-slider">
+                            <div class="slider-header">
+                                <label for="input-coyote">COYOTE TIME (Tolerancia de Borde)</label>
+                                <span id="val-coyote" class="slider-valor">120 ms</span>
+                            </div>
+                            <input type="range" id="input-coyote" min="0" max="250" step="10" value="120">
+                        </div>
+
+                        <div class="control-slider">
+                            <div class="slider-header">
+                                <label for="input-buffer">JUMP BUFFER (Memoria de Entrada)</label>
+                                <span id="val-buffer" class="slider-valor">150 ms</span>
+                            </div>
+                            <input type="range" id="input-buffer" min="0" max="300" step="10" value="150">
+                        </div>
+
+                        <div class="botones-presets-sim">
+                            <button type="button" class="btn-preset-sim" data-preset="celeste">Preset: Celeste (Preciso)</button>
+                            <button type="button" class="btn-preset-sim" data-preset="hollow">Preset: Hollow Knight</button>
+                            <button type="button" class="btn-preset-sim" data-preset="pesado">Preset: Mecha Pesado</button>
+                        </div>
+                    </div>
+
+                    <!-- Visor Canvas + Código C# -->
+                    <div class="tarjeta-corte panel-resultados-sim">
+                        <div class="canvas-header">
+                            <span class="tarjeta-tag">TRAYECTORIA PARABÓLICA (60 FPS SIM)</span>
+                            <button type="button" id="btn-disparar-salto" class="btn-simular-anim">▶ SIMULAR SALTO</button>
+                        </div>
+
+                        <div class="canvas-wrapper">
+                            <canvas id="canvas-salto" width="560" height="210"></canvas>
+                        </div>
+
+                        <div class="codigo-generado-box">
+                            <div class="codigo-top-bar">
+                                <span>PERFIL C# AUTOGENERADO</span>
+                                <button type="button" id="btn-copiar-config" class="btn-copiar-mini">Copiar Script C#</button>
+                            </div>
+                            <pre><code id="codigo-cs-vivo">// Ajusta un slider para generar el código...</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: LOS 4 MÓDULOS DE PIXELPHYSICS PRO -->
+        <section id="modulos" class="seccion-bloque">
+            <div class="contenedor-bloque">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-tag">02 // ARQUITECTURA INTERNA DEL SDK</span>
+                    <h2 class="titulo-seccion">4 MÓDULOS DISEÑADOS PARA MÁXIMO RENDIMIENTO</h2>
+                </div>
+
+                <div class="grid-modulos">
+                    <article class="tarjeta-corte tarjeta-modulo">
+                        <div class="icono-modulo">
+                            <img src="assets/icon-gamepad.png" alt="">
+                        </div>
+                        <span class="modulo-tag">MÓDULO 01 // CORE</span>
+                        <h3 class="modulo-titulo">Apex Jump &amp; Ground Engine</h3>
+                        <p class="modulo-texto">
+                            Detección multicapa mediante <code>Physics2D.OverlapCircleNonAlloc</code> sin basura en memoria. Resuelve pendientes, plataformas móviles, Coyote Time y corte de salto variable al soltar el botón.
+                        </p>
+                        <ul class="modulo-lista">
+                            <li>✓ Colisiones sub-píxel sin atascos en esquinas</li>
+                            <li>✓ Gravedad asimétrica configurable por curva</li>
+                        </ul>
+                    </article>
+
+                    <article class="tarjeta-corte tarjeta-modulo">
+                        <div class="icono-modulo">
+                            <img src="assets/icon-art.png" alt="">
+                        </div>
+                        <span class="modulo-tag">MÓDULO 02 // VFX</span>
+                        <h3 class="modulo-titulo">ShaderFX Pack para URP</h3>
+                        <p class="modulo-texto">
+                            Colección de 15 shaders optimizados en Shader Graph: disolución por ruido de Perlin con bordes incandescentes, flash de daño blanco puro, distorsión de onda de choque y hologramas tácticos.
+                        </p>
+                        <ul class="modulo-lista">
+                            <li>✓ Compatibles con SpriteRenderer y Mesh 3D</li>
+                            <li>✓ Controlados con 1 sola línea de C#</li>
+                        </ul>
+                    </article>
+
+                    <article class="tarjeta-corte tarjeta-modulo">
+                        <div class="icono-modulo">
+                            <img src="assets/icon-code.png" alt="">
+                        </div>
+                        <span class="modulo-tag">MÓDULO 03 // AI &amp; LOGIC</span>
+                        <h3 class="modulo-titulo">Finite State Machine (FSM)</h3>
+                        <p class="modulo-texto">
+                            Despídete de los scripts espagueti con decenas de <code>if-else</code>. Arquitectura limpia basada en el patrón State para controlar tanto estados del jugador como jefes y enemigos complejos.
+                        </p>
+                        <ul class="modulo-lista">
+                            <li>✓ Transiciones desacopladas y auditables</li>
+                            <li>✓ Inspector visual de estado activo en vivo</li>
+                        </ul>
+                    </article>
+
+                    <article class="tarjeta-corte tarjeta-modulo">
+                        <div class="icono-modulo">
+                            <img src="assets/icon-audio.png" alt="">
+                        </div>
+                        <span class="modulo-tag">MÓDULO 04 // GAME FEEL</span>
+                        <h3 class="modulo-titulo">Juice, Hit-Stop &amp; Cloud Sync</h3>
+                        <p class="modulo-texto">
+                            Sistema integrado de sacudida direccional de cámara (Screen Shake), congelamiento de impacto (Hit-Stop de 3ms), deformación Squash &amp; Stretch y conector HTTP para telemetría en FastAPI.
+                        </p>
+                        <ul class="modulo-lista">
+                            <li>✓ Integración nativa con FMOD y AudioMixer</li>
+                            <li>✓ Cliente REST asíncrono para guardado Cloud</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: TABLA COMPARATIVA DE RENDIMIENTO -->
+        <section id="comparativa" class="seccion-bloque seccion-oscura">
+            <div class="contenedor-bloque">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-tag">03 // BENCHMARK TÉCNICO</span>
+                    <h2 class="titulo-seccion">¿POR QUÉ USAR PIXELPHYSICS PRO EN TU PROYECTO?</h2>
+                </div>
+
+                <div class="tabla-comparativa-wrapper tarjeta-corte">
+                    <table class="tabla-benchmark">
+                        <thead>
+                            <tr>
+                                <th>CARACTERÍSTICA / MÉTRICA</th>
+                                <th>PROGRAMACIÓN DESDE CERO (ESTÁNDAR)</th>
+                                <th class="col-destacada">⚡ PIXELPHYSICS PRO v2.4</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tiempo de Implementación</strong></td>
+                                <td>3 a 4 semanas de pruebas y corrección de bugs</td>
+                                <td class="col-destacada"><strong>5 minutos (Drag &amp; Drop del Prefab)</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Asignación de Basura (GC Alloc)</strong></td>
+                                <td>48 - 120 Bytes por frame (provoca micro-stuttering)</td>
+                                <td class="col-destacada"><strong>0 Bytes (100% NonAlloc Buffers)</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coyote Time &amp; Jump Buffering</strong></td>
+                                <td>Manual con temporizadores propensos a fallos</td>
+                                <td class="col-destacada"><strong>Nativo y calibrado al milisegundo</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Corrección de Esquinas (Corner Correction)</strong></td>
+                                <td>El personaje se atora en bordes de píxeles</td>
+                                <td class="col-destacada"><strong>Deslizamiento automático de precisión</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shaders de Disolución e Impacto URP</strong></td>
+                                <td>No incluidos</td>
+                                <td class="col-destacada"><strong>15 Shaders + Controlador C# incluidos</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Conector API-First para Guardado Cloud</strong></td>
+                                <td>No incluido</td>
+                                <td class="col-destacada"><strong>Cliente FastAPI / JSON listo para usar</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: INSTALACIÓN E INTEGRACIÓN OPEN SOURCE (ACADÉMICO) -->
+        <section id="instalacion" class="seccion-bloque">
+            <div class="contenedor-bloque">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-tag">04 // RECURSOS ABIERTOS &amp; INTEGRACIÓN</span>
+                    <h2 class="titulo-seccion">CÓMO USARLO EN TU PROYECTO ACADÉMICO</h2>
+                    <p class="descripcion-seccion">Proyecto 100% libre y de código abierto desarrollado con fines educativos para la comunidad de Ingeniería en TI (UP Chiapas).</p>
+                </div>
+
+                <div class="grid-precios">
+                    <!-- Paso 1: Unity Package Manager -->
+                    <div class="tarjeta-corte tarjeta-precio">
+                        <span class="plan-badge">OPCIÓN 01 // REPOSITORIO GIT</span>
+                        <h3 class="plan-nombre">VÍA PACKAGE MANAGER</h3>
+                        <p class="plan-desc">Instala el módulo directamente en Unity pegando la URL del repositorio Git.</p>
+                        <ul class="plan-features">
+                            <li>✓ Abre <strong>Window &rarr; Package Manager</strong></li>
+                            <li>✓ Selecciona <strong>Add package from git URL</strong></li>
+                            <li>✓ Importa los scripts C# y Shaders URP</li>
+                            <li>✓ Incluye escena de demostración interactiva</li>
+                        </ul>
+                        <button type="button" class="btn-persona btn-secundario btn-full" onclick="seleccionarPlan('Repositorio Git (Unity Package Manager)')">
+                            <span>COPIAR URL DEL REPO</span>
+                        </button>
+                    </div>
+
+                    <!-- Paso 2: Paquete Completo .unitypackage -->
+                    <div class="tarjeta-corte tarjeta-precio plan-popular">
+                        <div class="cinta-popular">VERSIÓN ACADÉMICA COMPLETA</div>
+                        <span class="plan-badge badge-cian">OPCIÓN 02 // OPEN SOURCE</span>
+                        <h3 class="plan-nombre">PAQUETE UNITY (.PACKAGE)</h3>
+                        <p class="plan-desc">Descarga directa con todos los controladores, máquina de estados y shaders comentados.</p>
+                        <ul class="plan-features">
+                            <li>✓ <strong>Motor de Salto 2D/3D NonAlloc completo</strong></li>
+                            <li>✓ <strong>Coyote Time, Jump Buffer &amp; Corner Push</strong></li>
+                            <li>✓ <strong>Colección de Shaders URP en Shader Graph</strong></li>
+                            <li>✓ <strong>Máquina de Estados Finitos (FSM)</strong></li>
+                            <li>✓ Código fuente C# 100% documentado para estudio</li>
+                        </ul>
+                        <button type="button" class="btn-persona btn-primario btn-full" onclick="seleccionarPlan('Paquete Académico Completo (.unitypackage)')">
+                            <span>DESCARGAR PAQUETE GRATUITO ⚡</span>
+                        </button>
+                    </div>
+
+                    <!-- Paso 3: Guías en Detrás del Píxel -->
+                    <div class="tarjeta-corte tarjeta-precio">
+                        <span class="plan-badge">OPCIÓN 03 // DOCUMENTACIÓN</span>
+                        <h3 class="plan-nombre">BLOG DETRÁS DEL PÍXEL</h3>
+                        <p class="plan-desc">Aprende paso a paso cómo se programó cada algoritmo y ecuación física.</p>
+                        <ul class="plan-features">
+                            <li>✓ 10 Artículos técnicos explicados desde cero</li>
+                            <li>✓ Desglose matemático del Ground Check</li>
+                            <li>✓ Guía de creación de Shaders de disolución</li>
+                            <li>✓ Conexión con API-First en FastAPI y SQLite</li>
+                        </ul>
+                        <a href="../blog_dev/index.html" class="btn-persona btn-secundario btn-full">
+                            <span>IR A LEER LOS ARTÍCULOS &rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: PREGUNTAS FRECUENTES (FAQ INTERACTIVO) -->
+        <section id="faq" class="seccion-bloque seccion-oscura">
+            <div class="contenedor-bloque contenedor-estrecho">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-tag">05 // DOCUMENTACIÓN Y DUDAS</span>
+                    <h2 class="titulo-seccion">PREGUNTAS FRECUENTES (FAQ)</h2>
+                </div>
+
+                <div class="acordeon-faq">
+                    <details class="faq-item tarjeta-corte" open>
+                        <summary class="faq-pregunta">¿Con qué versiones de Unity es compatible este proyecto?</summary>
+                        <p class="faq-respuesta">
+                            Funciona de forma nativa desde <strong>Unity 2022.3 LTS</strong> hasta <strong>Unity 6</strong>, tanto en el pipeline Universal Render Pipeline (URP) como en Built-in para el motor de físicas.
+                        </p>
+                    </details>
+
+                    <details class="faq-item tarjeta-corte">
+                        <summary class="faq-pregunta">¿El código fuente está abierto para prácticas escolares?</summary>
+                        <p class="faq-respuesta">
+                            ¡Sí! Es un proyecto 100% libre y académico. Todas las clases C# están abiertas, desacopladas y comentadas para que puedas estudiarlas o integrarlas en tus propios prototipos.
+                        </p>
+                    </details>
+
+                    <details class="faq-item tarjeta-corte">
+                        <summary class="faq-pregunta">¿Dónde puedo estudiar la teoría detrás de este motor de físicas?</summary>
+                        <p class="faq-respuesta">
+                            En nuestro blog oficial <a href="../blog_dev/index.html" class="link-cian">Detrás del Píxel</a> hemos publicado 10 artículos detallando paso a paso desde el cálculo de <em>Ground Check</em> hasta la creación de los shaders de disolución y la arquitectura con FastAPI.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE DESCARGA ACADÉMICA -->
+    <div id="modal-compra" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+        <div class="modal-caja tarjeta-corte">
+            <span class="tarjeta-tag">RECURSO OPEN SOURCE // UP CHIAPAS</span>
+            <h3 id="modal-titulo-plan" class="modal-titulo">Descargar Paquete</h3>
+            <p class="modal-texto">
+                El paquete <code>PixelPhysics_Pro_v2.4_Academic.unitypackage</code> está listo para importarse en tu proyecto de Unity junto con las escenas de ejemplo:
+            </p>
+            <div class="modal-acciones">
+                <button type="button" id="btn-cerrar-modal" class="btn-persona btn-secundario">Cerrar</button>
+                <button type="button" id="btn-confirmar-descarga" class="btn-persona btn-primario">INICIAR DESCARGA DIRECTA ⚡</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER CONECTADO A TODO EL ECOSISTEMA -->
+    <footer class="pie-producto">
+        <div class="contenedor-pie">
+            <div class="pie-info">
+                <p class="pie-marca">PIXELPHYSICS PRO // UN PRODUCTO DE SHOTSLINGER</p>
+                <p class="pie-copy">Desarrollado en UP Chiapas — Ingeniería en Tecnologías de la Información e Innovación Digital (2026).</p>
+            </div>
+            <div class="pie-nav-ecosistema">
+                <a href="../landing_cv/index.html">1. Portafolio Profesional (CV)</a>
+                <span>•</span>
+                <a href="../blog_dev/index.html">2. Blog Dev (Detrás del Píxel)</a>
+                <span>•</span>
+                <a href="index.html" class="activo-pie">3. Landing de Producto (PixelPhysics)</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="producto.js"></script>
+</body>
+</html>

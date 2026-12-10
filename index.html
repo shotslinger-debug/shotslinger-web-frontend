@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ecosistema Web de Shotslinger — Portafolio Profesional, Blog Dev Detrás del Píxel y Landing de Producto PixelPhysics Pro.">
+    <title>Shotslinger // Hub de Entregas — Aplicaciones Web UP Chiapas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #04070f;
+            --card: #0f172a;
+            --cyan: #00f0ff;
+            --yellow: #fcee0a;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --border: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            background-image:
+                linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .contenedor {
+            max-width: 1060px;
+            width: 100%;
+        }
+        .cabecera {
+            border-left: 5px solid var(--cyan);
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            margin-bottom: 10px;
+            transform: skewX(-6deg);
+        }
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.8rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            transform: skewX(-4deg);
+            line-height: 1.1;
+        }
+        .sub {
+            color: var(--muted);
+            margin-top: 8px;
+            font-size: 1.05rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+            transition: 0.25s ease;
+        }
+        .card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 240, 255, 0.18);
+        }
+        .num {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--cyan);
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+        .card h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            transform: skewX(-4deg);
+        }
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.55;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--cyan);
+            color: #04070f;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: 1.05rem;
+            padding: 10px 18px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        }
+        .links-secundarios {
+            margin-top: 30px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+        .links-secundarios a {
+            color: var(--cyan);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <header class="cabecera">
+            <span class="badge">UP CHIAPAS // APLICACIONES WEB 2026</span>
+            <h1>ECOSISTEMA WEB // SHOTSLINGER</h1>
+            <p class="sub">Selecciona cualquiera de los 3 sitios interconectados del proyecto:</p>
+        </header>
+
+        <main class="grid">
+            <a href="landing_cv/index.html" class="card">
+                <span class="num">ENTREGA 01 // LANDING PERSONAL</span>
+                <h2>Portafolio &amp; CV Profesional</h2>
+                <p>Perfil de Software Architect &amp; Game Developer con estética Persona 3 Reload, stack técnico, manifiesto y proyectos.</p>
+                <span class="btn">ABRIR PORTAFOLIO CV &rarr;</span>
+            </a>
+
+            <a href="blog_dev/index.html" class="card">
+                <span class="num">ENTREGA 02 // BLOG DEV SEO</span>
+                <h2>Blog "Detrás del Píxel"</h2>
+                <p>Portal técnico con 10 artículos de desarrollo de videojuegos en Unity, buscador en vivo, categorías dinámicas y panel de autor.</p>
+                <span class="btn">ABRIR BLOG DEV &rarr;</span>
+            </a>
+
+            <a href="landing_producto/index.html" class="card">
+                <span class="num">ENTREGA 03 // LANDING DE PRODUCTO</span>
+                <h2>PixelPhysics Pro SDK</h2>
+                <p>Página del toolkit de físicas para Unity con simulador interactivo de parábola de salto en Canvas y generador de código C#.</p>
+                <span class="btn">ABRIR LANDING PRODUCTO &rarr;</span>
+            </a>
+        </main>
+
+        <footer class="links-secundarios">
+            Acceso directo de autor:
+            <a href="blog_dev/admin.html">🔒 Panel de Administración del Blog</a> |
+            <a href="blog_dev/editor.html">✍️ Subir Nueva Publicación</a>
+        </footer>
+    </div>
+</body>
+</html>

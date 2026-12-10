@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Editor y creador de nuevas publicaciones para Detrás del Píxel.">
+    <title>Nueva Publicación // Detrás del Píxel</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-editor">
+
+    <!-- NAVEGACIÓN -->
+    <header class="barra-navegacion">
+        <div class="contenedor-nav">
+            <a href="admin.html" class="logo-blog">
+                <span class="logo-tag">CMS</span>
+                <span class="logo-nombre">DETRÁS DEL PÍXEL<span class="punto-cian"> // REDACCIÓN</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="admin.html" class="nav-link">&larr; VOLVER AL PANEL ADMIN</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor-editor">
+        <div class="editor-panel-tarjeta">
+            <div class="editor-cabecera">
+                <span class="badge-terminal">ESTACIÓN DE CONTENIDOS // REGISTRO INMUTABLE</span>
+                <h1 class="editor-titulo">Subir Nueva Publicación</h1>
+                <p class="editor-desc">Configura los metadatos, elige o sube la imagen de portada y redacta el contenido. Una vez subida quedará registrada permanentemente y podrás mostrarla u ocultarla cuando quieras.</p>
+            </div>
+
+            <form id="form-nueva-publicacion" class="formulario-editor">
+                
+                <!-- FILA 1: TÍTULO, CATEGORÍA, TIEMPO Y ESTADO -->
+                <div class="fila-formulario">
+                    <div class="campo-bloque flex-2">
+                        <label for="post-titulo" class="label-editor">TÍTULO DEL ARTÍCULO *</label>
+                        <input type="text" id="post-titulo" class="input-editor" placeholder="Ej. Implementación de State Machine para Jefes en Unity" required>
+                    </div>
+
+                    <div class="campo-bloque flex-1">
+                        <div class="label-con-accion">
+                            <label for="post-categoria" class="label-editor">CATEGORÍA *</label>
+                            <button type="button" id="btn-nueva-cat-inline" class="btn-link-inline">+ Nueva</button>
+                        </div>
+                        <select id="post-categoria" class="input-editor select-editor" required>
+                            <!-- Se carga dinámicamente desde app.js -->
+                        </select>
+                        <!-- Caja desplegable para agregar nueva categoría desde el editor -->
+                        <div id="box-nueva-cat-inline" class="box-nueva-cat-inline" style="display: none;">
+                            <input type="text" id="input-nueva-cat-inline" class="input-editor input-mini" placeholder="Nombre de categoría...">
+                            <button type="button" id="btn-guardar-cat-inline" class="btn-guardar-mini">Añadir</button>
+                        </div>
+                    </div>
+
+                    <div class="campo-bloque flex-1">
+                        <label for="post-minutos" class="label-editor">LECTURA (MIN)</label>
+                        <input type="number" id="post-minutos" class="input-editor" min="1" max="60" value="5" required>
+                    </div>
+
+                    <div class="campo-bloque flex-1">
+                        <label for="post-estado" class="label-editor">VISIBILIDAD INICIAL *</label>
+                        <select id="post-estado" class="input-editor select-editor">
+                            <option value="PUBLICADO">● Mostrar al Público</option>
+                            <option value="OCULTO">○ Guardar Oculto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- APARTADO DE SELECCIÓN DE IMAGEN DE PORTADA -->
+                <div class="campo-bloque seccion-selector-imagen">
+                    <label class="label-editor">IMAGEN DE PORTADA DE LA PUBLICACIÓN *</label>
+                    <p class="ayuda-editor">Elige una imagen de la galería oficial del blog, sube un archivo desde tu computadora o pega una URL:</p>
+
+                    <div class="layout-selector-imagen">
+                        <!-- Columna izquierda: Opciones -->
+                        <div class="opciones-imagen-col">
+                            <span class="sublabel-img">1. Galería Rápida del Proyecto:</span>
+                            <div id="galeria-imagenes-preset" class="galeria-presets-grid">
+                                <!-- Se puebla dinámicamente desde app.js -->
+                            </div>
+
+                            <div class="opciones-extra-imagen">
+                                <div class="subida-local-box">
+                                    <label for="post-imagen-archivo" class="sublabel-img">2. O subir imagen desde tu PC:</label>
+                                    <input type="file" id="post-imagen-archivo" accept="image/*" class="input-file-img">
+                                </div>
+                                <div class="url-externa-box">
+                                    <label for="post-imagen-url" class="sublabel-img">3. O pegar enlace (URL) de imagen:</label>
+                                    <input type="url" id="post-imagen-url" class="input-editor input-mini" placeholder="https://ejemplo.com/mi-captura.png">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna derecha: Previsualización en vivo -->
+                        <div class="preview-imagen-col">
+                            <span class="sublabel-img">VISTA PREVIA DE PORTADA:</span>
+                            <div class="marco-preview-editor">
+                                <img id="preview-imagen-seleccionada" src="assets/portada-salto.png" alt="Vista previa de portada">
+                            </div>
+                            <span id="label-imagen-activa" class="etiqueta-img-activa">Catálogo: Salto en Unity (Plataformas)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESUMEN -->
+                <div class="campo-bloque">
+                    <label for="post-resumen" class="label-editor">RESUMEN / COPETE EDITORIAL *</label>
+                    <textarea id="post-resumen" class="input-editor textarea-resumen" rows="2" placeholder="Breve síntesis de lo que el lector aprenderá (se muestra en la tarjeta del blog)..." required></textarea>
+                </div>
+
+                <!-- CUERPO DEL ARTÍCULO -->
+                <div class="campo-bloque">
+                    <label for="post-contenido" class="label-editor">CUERPO DEL ARTÍCULO (PÁRRAFOS / DESARROLLO) *</label>
+                    <textarea id="post-contenido" class="input-editor textarea-cuerpo" rows="8" placeholder="Explica detalladamente la problemática, la solución técnica, las consideraciones de rendimiento y las reflexiones de diseño..." required></textarea>
+                </div>
+
+                <!-- BLOQUE DE CÓDIGO -->
+                <div class="campo-bloque">
+                    <label for="post-codigo" class="label-editor">BLOQUE DE CÓDIGO (OPCIONAL - C#, PYTHON, HLSL)</label>
+                    <textarea id="post-codigo" class="input-editor textarea-codigo" rows="6" placeholder="// Pega aquí fragmentos de código, scripts de Unity o consultas de API..."></textarea>
+                </div>
+
+                <div class="barra-acciones-editor">
+                    <a href="admin.html" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-publicar">
+                        <span>SUBIR Y REGISTRAR PUBLICACIÓN</span>
+                        <span class="icono-rayo">⚡</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="pie-blog">
+        <div class="contenedor-pie">
+            <p class="pie-sub">Consola Editorial de <strong>Detrás del Píxel</strong>. Diseñado bajo el enfoque API-First.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

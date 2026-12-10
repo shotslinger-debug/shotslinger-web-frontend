@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artículo técnico en Detrás del Píxel por Shotslinger.">
+    <title>Artículo // Detrás del Píxel</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-articulo">
+
+    <!-- NAVEGACIÓN -->
+    <header class="barra-navegacion">
+        <div class="contenedor-nav">
+            <a href="index.html" class="logo-blog">
+                <span class="logo-tag">DEV</span>
+                <span class="logo-nombre">DETRÁS DEL PÍXEL<span class="punto-cian">.LOG</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">&larr; VOLVER AL ÍNDICE</a>
+                <a href="../landing_cv/index.html" class="nav-link">PORTAFOLIO CV ↗</a>
+                <a href="../landing_producto/index.html" class="nav-link">PIXELPHYSICS PRO ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor-articulo-lectura" id="contenedor-articulo">
+
+        <!-- CABECERA DEL ARTÍCULO -->
+        <article class="articulo-completo">
+            <header class="articulo-cabecera">
+                <div class="breadcrumb-nav">
+                    <a href="index.html">Blog</a>
+                    <span class="separador">/</span>
+                    <span id="art-categoria" class="cat-crumb">Programación</span>
+                </div>
+
+                <h1 id="art-titulo" class="articulo-gran-titulo">
+                    Cargando título de la publicación...
+                </h1>
+
+                <div class="metadatos-articulo">
+                    <div class="autor-info-cabecera">
+                        <img src="assets/avatar-autor.png" alt="Shotslinger" class="avatar-mini">
+                        <span id="art-autor" class="nombre-autor">Shotslinger</span>
+                    </div>
+                    <span class="separador">•</span>
+                    <span id="art-fecha" class="fecha-pub">15 Oct, 2026</span>
+                    <span class="separador">•</span>
+                    <span id="art-tiempo" class="tiempo-pub">⏱ 5 min de lectura</span>
+                </div>
+
+                <div class="marco-portada-articulo">
+                    <img id="art-portada" src="assets/portada-salto.png" alt="" class="imagen-portada-articulo">
+                </div>
+            </header>
+
+            <!-- CUERPO DE CONTENIDO -->
+            <div id="art-cuerpo-contenido" class="articulo-cuerpo">
+                <!-- Se inyecta dinámicamente mediante app.js -->
+            </div>
+
+            <!-- TARJETA DEL AUTOR AL PIE -->
+            <aside class="caja-autor-pie">
+                <div class="autor-pie-grid">
+                    <img src="assets/avatar-autor.png" alt="Shotslinger" class="avatar-autor-pie">
+                    <div class="autor-pie-detalles">
+                        <span class="autor-pie-tag">AUTOR // SHOTSLINGER</span>
+                        <h3 class="autor-pie-nombre">Desarrollador de Software &amp; Game Creator</h3>
+                        <p class="autor-pie-bio">
+                            Escribo en <em>Detrás del Píxel</em> para documentar las soluciones técnicas, matemáticas y arquitectónicas que descubro desarrollando mecánicas interactivas en Unity y sistemas web empresariales.
+                        </p>
+                        <div class="autor-pie-links">
+                            <a href="../landing_cv/index.html" class="enlace-perfil" target="_blank">Ver Portafolio CV Completo ↗</a>
+                            <a href="index.html" class="enlace-perfil">Explorar más Artículos &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- BARRA INFERIOR DE NAVEGACIÓN -->
+            <div class="navegacion-retorno">
+                <a href="index.html" class="btn-volver-blog">&larr; Volver al Índice de Artículos</a>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="pie-blog">
+        <div class="contenedor-pie">
+            <div class="pie-col">
+                <p class="pie-brand">DETRÁS DEL PÍXEL</p>
+                <p class="pie-sub">Publicación técnica de ingeniería de software y desarrollo de videojuegos.</p>
+            </div>
+            <div class="pie-links">
+                <a href="index.html">Índice</a>
+                <span>•</span>
+                <a href="../landing_cv/index.html">Portafolio Profesional</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

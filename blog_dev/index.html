@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detrás del Píxel - Blog de Desarrollo de Videojuegos, Físicas en Unity, Game Design y Arquitecturas Web por Shotslinger.">
+    <title>Detrás del Píxel // Blog Dev de Shotslinger</title>
+    
+    <!-- Google Fonts: Anton & Barlow Condensed + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <header class="barra-navegacion">
+        <div class="contenedor-nav">
+            <a href="index.html" class="logo-blog">
+                <span class="logo-tag">DEV</span>
+                <span class="logo-nombre">DETRÁS DEL PÍXEL<span class="punto-cian">.LOG</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link activo">BLOG</a>
+                <a href="../landing_cv/index.html" class="nav-link">PORTAFOLIO CV ↗</a>
+                <a href="../landing_producto/index.html" class="nav-link">PIXELPHYSICS PRO ↗</a>
+                <a href="#articulos" class="nav-link">ARTÍCULOS</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <!-- CABECERA DE IMPACTO (HERO DEL BLOG) -->
+        <section class="hero-blog">
+            <div class="hero-contenido">
+                <div class="badge-blog">
+                    <span class="pulso-verde"></span>
+                    <span>10 ARTÍCULOS PUBLICADOS // PERSPECTIVA DEV</span>
+                </div>
+
+                <h1 class="hero-titulo-blog">
+                    CRÓNICAS DE CÓDIGO, FÍSICAS Y GAME DESIGN
+                </h1>
+
+                <p class="hero-subtitulo">
+                    Un espacio técnico dedicado a desarmar la maquinaria interna de los videojuegos: desde la matemática detrás de un salto responsivo en Unity hasta arquitecturas desacopladas para servicios de juegos.
+                </p>
+
+                <!-- BUSCADOR EN VIVO -->
+                <div class="buscador-caja">
+                    <span class="icono-lupa">🔍</span>
+                    <input type="text" id="buscador-articulos" class="input-buscador" placeholder="Buscar por título, mecánica o tecnología (ej. Unity, salto, shader, física)..." aria-label="Buscar artículos">
+                </div>
+
+                <!-- FILTROS POR CATEGORÍA (Dinámicos desde app.js) -->
+                <div id="contenedor-filtros-categoria" class="filtros-categoria">
+                    <!-- Se inyectan automáticamente todas las categorías existentes -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE ARTÍCULOS -->
+        <section id="articulos" class="seccion-articulos">
+            <div class="barra-estado-lista">
+                <span id="contador-articulos" class="contador-texto">Cargando catálogo...</span>
+                <span class="orden-texto">Orden: Más recientes</span>
+            </div>
+
+            <!-- GRILLA DINÁMICA DE ARTÍCULOS -->
+            <div id="grid-articulos" class="grid-articulos">
+                <!-- Se inyectan dinámicamente mediante app.js -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="pie-blog">
+        <div class="contenedor-pie">
+            <div class="pie-col">
+                <p class="pie-brand">DETRÁS DEL PÍXEL</p>
+                <p class="pie-sub">Publicación técnica independiente editada por <strong>Shotslinger</strong>.</p>
+            </div>
+            <div class="pie-links">
+                <a href="index.html">Inicio del Blog</a>
+                <span>•</span>
+                <a href="../landing_cv/index.html">Portafolio Profesional</a>
+                <span>•</span>
+                <a href="admin.html" class="enlace-admin" title="Panel de control para el administrador">Acceso Autor // CMS 🔒</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

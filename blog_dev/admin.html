@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de Administración del Blog Detrás del Píxel.">
+    <title>Admin Dashboard // Detrás del Píxel</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-admin">
+
+    <!-- BARRA SUPERIOR ADMIN -->
+    <header class="barra-navegacion admin-nav">
+        <div class="contenedor-nav">
+            <div class="logo-blog">
+                <span class="logo-tag">ADMIN</span>
+                <span class="logo-nombre">DETRÁS DEL PÍXEL<span class="punto-cian"> // CONTROL</span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link" target="_blank">🌐 VER BLOG PÚBLICO ↗</a>
+                <a href="editor.html" class="btn-crear-post">
+                    <span class="icono-mas">+</span>
+                    <span>REDACTAR NUEVO POST</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <!-- CABECERA DEL PANEL -->
+        <section class="admin-hero">
+            <div class="admin-hero-texto">
+                <span class="badge-terminal">MODO AUTOR // GESTIÓN DE CONTENIDOS</span>
+                <h1 class="admin-titulo">Panel de Publicaciones</h1>
+                <p class="admin-subtitulo">
+                    Administra el catálogo de <strong>Detrás del Píxel</strong>. Conforme a la <strong>Invariante 3 de Dominio</strong>, una vez subida una publicación su registro es permanente (no existe borrado físico); puedes ocultarla o mostrarla al público en cualquier momento.
+                </p>
+            </div>
+
+            <!-- TARJETAS DE MÉTRICAS -->
+            <div class="metricas-admin-grid">
+                <div class="tarjeta-metrica-admin">
+                    <span class="metrica-admin-label">TOTAL HISTÓRICO</span>
+                    <strong id="stat-total" class="metrica-admin-num">0</strong>
+                    <span class="metrica-admin-desc">Registros permanentes</span>
+                </div>
+                <div class="tarjeta-metrica-admin borde-activo">
+                    <span class="metrica-admin-label">VISIBLES AL PÚBLICO</span>
+                    <strong id="stat-publicados" class="metrica-admin-num num-activo">0</strong>
+                    <span class="metrica-admin-desc">Activos en el portal</span>
+                </div>
+                <div class="tarjeta-metrica-admin borde-inactivo">
+                    <span class="metrica-admin-label">OCULTOS (ARCHIVADOS)</span>
+                    <strong id="stat-ocultos" class="metrica-admin-num num-inactivo">0</strong>
+                    <span class="metrica-admin-desc">Invisibles para visitantes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- GESTOR DINÁMICO DE CATEGORÍAS -->
+        <section class="admin-categorias-seccion">
+            <div class="admin-cat-header">
+                <div>
+                    <span class="badge-terminal">TAXONOMÍA EDITORIAL</span>
+                    <h2 class="admin-sub-heading">Categorías del Blog</h2>
+                    <p class="admin-cat-desc">Agrega nuevas categorías y aparecerán automáticamente como filtros en el portal público y en el editor.</p>
+                </div>
+                <form id="form-nueva-categoria" class="form-nueva-categoria">
+                    <input type="text" id="input-nueva-categoria" class="input-admin-cat" placeholder="Ej. Shaders & VFX, IA, Unreal..." required>
+                    <button type="submit" class="btn-crear-post">+ AGREGAR CATEGORÍA</button>
+                </form>
+            </div>
+            <div id="admin-lista-categorias" class="admin-chips-categorias">
+                <!-- Chips inyectados dinámicamente por app.js -->
+            </div>
+        </section>
+
+        <!-- BARRA DE ACCIÓN Y TABLA DE PUBLICACIONES -->
+        <section class="admin-tabla-seccion">
+            <div class="admin-tabla-cabecera">
+                <div class="admin-buscador-caja">
+                    <span class="lupa-admin">🔍</span>
+                    <input type="text" id="admin-buscador" class="input-admin-buscar" placeholder="Filtrar publicaciones por título o categoría..." aria-label="Filtrar en tabla de administración">
+                </div>
+                <div class="admin-botones-accion">
+                    <span class="aviso-invariante">🔒 Invariante activa: Sin eliminación física</span>
+                    <a href="editor.html" class="btn-crear-post">
+                        <span>+ SUBIR NUEVA PUBLICACIÓN</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- TABLA DE ARTÍCULOS -->
+            <div class="tabla-responsiva-contenedor">
+                <table class="tabla-admin">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>PUBLICACIÓN</th>
+                            <th>CATEGORÍA</th>
+                            <th>FECHA</th>
+                            <th>VISIBILIDAD</th>
+                            <th class="th-acciones">CONTROL DE ESTADO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-tabla-articulos">
+                        <!-- Filas inyectadas dinámicamente mediante app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie-blog">
+        <div class="contenedor-pie">
+            <p class="pie-sub">Panel de Administración de <strong>Detrás del Píxel</strong> // Shotslinger 2026.</p>
+            <div class="pie-links">
+                <a href="index.html">Ir al Blog Público</a>
+                <span>•</span>
+                <a href="../landing_cv/index.html">Ir a Portafolio CV</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

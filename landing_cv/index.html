@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio Profesional de Shotslinger - Game Developer & Software Engineer especializado en Unity, C#, Python y Arquitectura Web.">
+    <title>Shotslinger // Dev Portfolio & Game Architect</title>
+    
+    <!-- Google Fonts: Anton & Barlow Condensed (Títulos Persona 3) + Inter (Lectura) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- FONDO DE AMBIENTE: Efecto sutil de rejilla y gradientes -->
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <header class="barra-navegacion">
+        <div class="contenedor-nav">
+            <a href="#inicio" class="logo-persona" aria-label="Volver al inicio">
+                <span class="logo-prefijo">P3</span>
+                <span class="logo-texto">SHOTSLINGER<span class="punto-cian">.DEV</span></span>
+            </a>
+
+            <!-- Botón Hamburguesa Móvil -->
+            <button class="boton-hamburguesa" id="boton-menu" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-enlaces">
+                <span class="linea"></span>
+                <span class="linea"></span>
+                <span class="linea"></span>
+            </button>
+
+            <!-- Enlaces de Navegación -->
+            <nav id="menu-enlaces" class="menu-enlaces" aria-label="Menú principal">
+                <ul class="lista-enlaces">
+                    <li><a href="#inicio" class="enlace-nav activo">01 // INICIO</a></li>
+                    <li><a href="#sobre-mi" class="enlace-nav">02 // PERFIL</a></li>
+                    <li><a href="#habilidades" class="enlace-nav">03 // STACK</a></li>
+                    <li><a href="#proyectos" class="enlace-nav">04 // PROYECTOS</a></li>
+                    <li><a href="../blog_dev/index.html" class="enlace-nav">BLOG DEV ↗</a></li>
+                    <li><a href="../landing_producto/index.html" class="enlace-nav">PRODUCTO ↗</a></li>
+                    <li><a href="#contacto" class="enlace-nav enlace-destacado">05 // CONTACTO</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido-principal">
+
+        <!-- SECCIÓN HERO // PORTADA IMPACTANTE -->
+        <section id="inicio" class="seccion-hero">
+            <div class="contenedor-hero">
+                <div class="hero-texto">
+                    <div class="etiqueta-operativa">
+                        <span class="pulso-online"></span>
+                        <span class="texto-etiqueta">STATUS: SISTEMA ACTIVO // UP CHIAPAS</span>
+                    </div>
+
+                    <h1 class="hero-titulo">
+                        <span class="linea-secundaria">SOFTWARE ARCHITECT &amp;</span>
+                        <span class="linea-primaria">GAME DEVELOPER</span>
+                    </h1>
+
+                    <p class="hero-descripcion">
+                        Transformo ideas complejas en experiencias interactivas y arquitecturas web de alto rendimiento. Especializado en mecánicas de videojuegos en <strong>Unity / C#</strong> y servicios distribuidos desacoplados. Creador de <em>Detrás del Píxel</em>.
+                    </p>
+
+                    <div class="hero-acciones">
+                        <a href="#proyectos" class="boton-persona boton-cian">
+                            <span class="btn-skew">EXPLORAR PROYECTOS</span>
+                            <span class="btn-icono">→</span>
+                        </a>
+                        <a href="#contacto" class="boton-persona boton-fantasma">
+                            <span class="btn-skew">INICIAR CONTACTO</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-metricas">
+                        <div class="metrica-item">
+                            <span class="metrica-valor">+10</span>
+                            <span class="metrica-label">Artículos Dev</span>
+                        </div>
+                        <div class="metrica-item">
+                            <span class="metrica-valor">100%</span>
+                            <span class="metrica-label">API-First Core</span>
+                        </div>
+                        <div class="metrica-item">
+                            <span class="metrica-valor">Unity</span>
+                            <span class="metrica-label">Motor Principal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="marco-avatar-persona">
+                        <div class="avatar-corte-fondo"></div>
+                        <img src="assets/avatar-autor.png" alt="Retrato de Shotslinger" class="imagen-avatar">
+                        <div class="insignia-rango">
+                            <span class="rango-texto">LVL.4 // DEV</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 02 // SOBRE MÍ & FILOSOFÍA -->
+        <section id="sobre-mi" class="seccion-bloque">
+            <div class="contenedor-bloque">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-numero">02. PROTOCOLO DE IDENTIDAD</span>
+                    <h2 class="titulo-seccion">FILOSOFÍA TÉCNICA // DETRÁS DEL PÍXEL</h2>
+                </div>
+
+                <div class="grid-sobre-mi">
+                    <div class="tarjeta-corte tarjeta-sobre-mi">
+                        <div class="tarjeta-tag">MANIFIESTO // 2026</div>
+                        <h3 class="tarjeta-titulo">El código es la física de los mundos virtuales</h3>
+                        <p class="parrafo-texto">
+                            En el desarrollo de software, al igual que en el desarrollo de videojuegos, la precisión en los cimientos define la experiencia final. Si el motor de colisiones o la detección de suelo falla por un solo fotograma, la inmersión se rompe por completo.
+                        </p>
+                        <p class="parrafo-texto">
+                            Aplico esa misma rigurosidad a las aplicaciones web: <strong>diseño API-First</strong> antes de codificar la interfaz, arquitectura de rebanadas verticales (Vertical Slice) y validaciones de tipos estrictas para garantizar sistemas blindados y resilientes a fallos.
+                        </p>
+                        <div class="badge-row">
+                            <span class="badge-tag">GAMEPLAY MECHANICS</span>
+                            <span class="badge-tag">DISTRIBUTED SYSTEMS</span>
+                            <span class="badge-tag">HEXAGONAL ARCHITECTURE</span>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-corte tarjeta-especificaciones">
+                        <div class="tarjeta-tag">FICHA TÉCNICA</div>
+                        <ul class="lista-especificaciones">
+                            <li>
+                                <span class="spec-clave">IDENTIDAD:</span>
+                                <span class="spec-valor">Shotslinger (UP Chiapas)</span>
+                            </li>
+                            <li>
+                                <span class="spec-clave">ESPECIALIDAD:</span>
+                                <span class="spec-valor">Game Dev &amp; Web Architect</span>
+                            </li>
+                            <li>
+                                <span class="spec-clave">MOTORES:</span>
+                                <span class="spec-valor">Unity 3D / 2D (C#)</span>
+                            </li>
+                            <li>
+                                <span class="spec-clave">BACKEND WEB:</span>
+                                <span class="spec-valor">Python (FastAPI, SQLite)</span>
+                            </li>
+                            <li>
+                                <span class="spec-clave">FRONTEND:</span>
+                                <span class="spec-valor">TypeScript, React 19, CSS Semántico</span>
+                            </li>
+                            <li>
+                                <span class="spec-clave">PUBLICACIÓN:</span>
+                                <span class="spec-valor">Detrás del Píxel Blog</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 03 // HABILIDADES & STACK -->
+        <section id="habilidades" class="seccion-bloque seccion-oscura">
+            <div class="contenedor-bloque">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-numero">03. ARSENAL TÉCNICO</span>
+                    <h2 class="titulo-seccion">STACK DE DESARROLLO &amp; HERRAMIENTAS</h2>
+                </div>
+
+                <div class="grid-habilidades">
+                    <!-- Tarjeta 1: Game Dev -->
+                    <div class="tarjeta-corte tarjeta-stack">
+                        <div class="icono-stack">
+                            <img src="assets/icon-gamepad.png" alt="" aria-hidden="true">
+                        </div>
+                        <h3 class="stack-titulo">Game Development</h3>
+                        <p class="stack-desc">Desarrollo de mecánicas interactivas, detección de físicas y optimización de bucles de juego.</p>
+                        <div class="stack-tags">
+                            <span>Unity Engine</span>
+                            <span>C#</span>
+                            <span>Ground Check</span>
+                            <span>Físicas 2D/3D</span>
+                            <span>Game Design</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: Backend & Arquitectura -->
+                    <div class="tarjeta-corte tarjeta-stack">
+                        <div class="icono-stack">
+                            <img src="assets/icon-code.png" alt="" aria-hidden="true">
+                        </div>
+                        <h3 class="stack-titulo">Backend &amp; Arquitectura</h3>
+                        <p class="stack-desc">Construcción de APIs robustas bajo enfoque API-First y arquitecturas hexagonales.</p>
+                        <div class="stack-tags">
+                            <span>FastAPI</span>
+                            <span>Python 3.12</span>
+                            <span>SQLite / Relacional</span>
+                            <span>REST Nivel 2</span>
+                            <span>WebSockets</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3: Frontend & UI -->
+                    <div class="tarjeta-corte tarjeta-stack">
+                        <div class="icono-stack">
+                            <img src="assets/icon-art.png" alt="" aria-hidden="true">
+                        </div>
+                        <h3 class="stack-titulo">Frontend &amp; Interfaz</h3>
+                        <p class="stack-desc">Interfaces rápidas y dinámicas enfocadas en accesibilidad, rendimiento y diseño editorial.</p>
+                        <div class="stack-tags">
+                            <span>TypeScript</span>
+                            <span>React 19</span>
+                            <span>Vite</span>
+                            <span>HTML5 Semántico</span>
+                            <span>CSS Modular</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 4: Pipelines & Herramientas -->
+                    <div class="tarjeta-corte tarjeta-stack">
+                        <div class="icono-stack">
+                            <img src="assets/icon-audio.png" alt="" aria-hidden="true">
+                        </div>
+                        <h3 class="stack-titulo">DevOps &amp; Producción</h3>
+                        <p class="stack-desc">Automatización de compilación estática, control de versiones y verificación de integridad.</p>
+                        <div class="stack-tags">
+                            <span>Git / GitHub</span>
+                            <span>Vercel Deploy</span>
+                            <span>Static Generators</span>
+                            <span>SHA-256 Hashing</span>
+                            <span>Figma Mockups</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 04 // PROYECTOS DESTACADOS -->
+        <section id="proyectos" class="seccion-bloque">
+            <div class="contenedor-bloque">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-numero">04. OPERACIONES COMPLETADAS</span>
+                    <h2 class="titulo-seccion">PROYECTOS INSIGNIA // PORTAFOLIO</h2>
+                </div>
+
+                <div class="grid-proyectos">
+                    <!-- Proyecto 1: Detrás del Píxel (Con enlace directo al Blog Dev) -->
+                    <a href="../blog_dev/index.html" class="tarjeta-corte tarjeta-proyecto" aria-label="Abrir Blog Detrás del Píxel">
+                        <div class="proyecto-imagen-wrapper">
+                            <img src="assets/portada-salto.png" alt="Portada del artículo del salto perfecto" class="proyecto-imagen">
+                            <span class="proyecto-categoria">BLOG DEV &amp; GAMEPLAY ↗</span>
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <h3 class="proyecto-titulo">Detrás del Píxel — Blog Técnico</h3>
+                            <p class="proyecto-desc">
+                                Plataforma de divulgación técnica orientada al desarrollo de videojuegos con 10 artículos completos. Mecánicas en Unity, físicas, curvas de salto y shaders.
+                            </p>
+                            <div class="stack-tags">
+                                <span>Unity</span>
+                                <span>Game Design</span>
+                                <span>10 Artículos</span>
+                                <span>Leer Blog ↗</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Proyecto 2: PixelPhysics Pro (Enlace directo a la Landing de Producto) -->
+                    <a href="../landing_producto/index.html" class="tarjeta-corte tarjeta-proyecto" aria-label="Abrir Landing de Producto PixelPhysics Pro">
+                        <div class="proyecto-imagen-wrapper">
+                            <img src="assets/captura-suelo.png" alt="Simulador de físicas PixelPhysics Pro en Unity" class="proyecto-imagen">
+                            <span class="proyecto-categoria">PRODUCTO GAME DEV ↗</span>
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <h3 class="proyecto-titulo">PixelPhysics Pro — Unity SDK</h3>
+                            <p class="proyecto-desc">
+                                Toolkit comercial de físicas de salto con Coyote Time, detección NonAlloc con 0 Bytes GC, máquina de estados FSM y paquete de 15 Shaders URP listos para producción.
+                            </p>
+                            <div class="stack-tags">
+                                <span>Unity 6 / C#</span>
+                                <span>URP Shaders</span>
+                                <span>Simulador Vivo</span>
+                                <span>Ver Producto ↗</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Proyecto 3: inkstack-cms-view -->
+                    <article class="tarjeta-corte tarjeta-proyecto">
+                        <div class="proyecto-imagen-wrapper">
+                            <img src="assets/hero-image.png" alt="Consola de administración web" class="proyecto-imagen">
+                            <span class="proyecto-categoria">FRONTEND &amp; EDITORIAL</span>
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <h3 class="proyecto-titulo">Consola Editorial React 19</h3>
+                            <p class="proyecto-desc">
+                                Interfaz web moderna con arquitectura MVVM por módulos para administración de plantillas jerárquicas, métricas de retención y editor de bloques con pantalla dividida.
+                            </p>
+                            <div class="stack-tags">
+                                <span>React 19</span>
+                                <span>TypeScript</span>
+                                <span>Vite</span>
+                                <span>MVVM</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 05 // CONTACTO -->
+        <section id="contacto" class="seccion-bloque seccion-oscura">
+            <div class="contenedor-bloque">
+                <div class="encabezado-seccion">
+                    <span class="subtitulo-numero">05. TRANSMISIÓN DE SEÑAL</span>
+                    <h2 class="titulo-seccion">CANALES DE COMUNICACIÓN // CONTACTO</h2>
+                </div>
+
+                <div class="grid-contacto">
+                    <div class="contacto-info tarjeta-corte">
+                        <div class="tarjeta-tag">COORDENADAS // RED</div>
+                        <h3 class="tarjeta-titulo">¿Tienes un proyecto interactivo o desafío web?</h3>
+                        <p class="parrafo-texto">
+                            Estoy abierto a colaborar en proyectos de desarrollo de videojuegos independientes, arquitectura de software backend y experiencias interactivas modernas.
+                        </p>
+                        
+                        <div class="lista-canales">
+                            <div class="canal-item">
+                                <span class="canal-tipo">ALIAS // REPOSITORIO:</span>
+                                <span class="canal-dato">Shotslinger (GitHub)</span>
+                            </div>
+                            <div class="canal-item">
+                                <span class="canal-tipo">INSTITUCIÓN:</span>
+                                <span class="canal-dato">UP Chiapas — Tecnologías de la Información</span>
+                            </div>
+                            <div class="canal-item">
+                                <span class="canal-tipo">PLATAFORMA DEV:</span>
+                                <span class="canal-dato">Detrás del Píxel</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="formulario-contacto tarjeta-corte" onsubmit="event.preventDefault(); alert('¡Mensaje enviado con éxito! (Simulación de transmisión)');">
+                        <div class="tarjeta-tag">TERMINAL DE ENTRADA</div>
+                        
+                        <div class="campo-grupo">
+                            <label for="nombre" class="etiqueta-campo">NOMBRE / ORGANIZACIÓN</label>
+                            <input type="text" id="nombre" name="nombre" class="input-persona" placeholder="Ej. Alex Vance" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="correo" class="etiqueta-campo">CORREO ELECTRÓNICO</label>
+                            <input type="email" id="correo" name="correo" class="input-persona" placeholder="alex@empresa.com" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="mensaje" class="etiqueta-campo">DESCRIPCIÓN DEL PROYECTO</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" class="input-persona textarea-persona" placeholder="Detalles de la mecánica, alcance o arquitectura requerida..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="boton-persona boton-cian btn-bloque">
+                            <span class="btn-skew">TRANSMITIR MENSAJE</span>
+                            <span class="btn-icono">⚡</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER ESTILO PERSONA 3 -->
+    <footer class="pie-pagina">
+        <div class="contenedor-pie">
+            <div class="pie-izq">
+                <p><strong>SHOTSLINGER</strong> // PORTAFOLIO PROFESIONAL 2026</p>
+                <p class="texto-atenuado">Diseñado e implementado con arquitectura accesible y estilo Persona 3 Reload.</p>
+            </div>
+            <div class="pie-der">
+                <a href="#inicio" class="enlace-arriba">VOLVER AL TOPE ▲</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
